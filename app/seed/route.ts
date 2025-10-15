@@ -101,17 +101,24 @@ async function seedRevenue() {
   return insertedRevenue;
 }
 
-export async function GET() {
-  try {
-    const result = await sql.begin((sql) => [
-      seedUsers(),
-      seedCustomers(),
-      seedInvoices(),
-      seedRevenue(),
-    ]);
+async function listInvoices() {
+  // const data = await sql`
+  //   SELECT invoices.amount, customers.name
+  //   FROM invoices
+  //   JOIN customers ON invoices.customer_id = customers.id
+  //   WHERE invoices.amount = 666;
+  // `;
 
-    return Response.json({ message: 'Database seeded successfully' });
-  } catch (error) {
-    return Response.json({ error }, { status: 500 });
-  }
+  const data = await sql`
+  SELECT customers.name
+  FROM invoices
+  JOIN customers ON invoices.customer_id = customers.id
+  WHERE invoices.amount = 666;
+`;
+  return data;
+}
+
+export async function GET() {
+  const invoices = await listInvoices();
+  return Response.json(invoices);
 }

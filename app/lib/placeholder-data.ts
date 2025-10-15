@@ -32,6 +32,7 @@ const customers = [
     email: "michael@novotny.com",
     image_url: "/customers/michael-novotny.png",
   },
+  
   {
     id: "CC27C14A-0ACF-4F4A-A6C9-D45682C144B9",
     name: "Amy Burns",
